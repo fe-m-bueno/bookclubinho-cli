@@ -7,7 +7,7 @@ if (directories.length === 0) throw new Error('Nenhuma skill encontrada em .agen
 
 for (const directory of directories) {
   const skillPath = join(skillsRoot, directory.name, 'SKILL.md')
-  const content = await readFile(skillPath, 'utf8')
+  const content = (await readFile(skillPath, 'utf8')).replaceAll('\r\n', '\n')
   const match = content.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)
   if (!match) throw new Error(`${skillPath}: frontmatter ausente ou inválido.`)
   const frontmatter = match[1]
