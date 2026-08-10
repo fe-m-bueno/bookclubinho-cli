@@ -38,17 +38,18 @@ try {
   const address = server.address()
   if (!address || typeof address === 'string') throw new Error('Mock API não abriu uma porta TCP.')
   const apiUrl = `http://127.0.0.1:${address.port}`
-  const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm'
-  const packed = await execFile(npm, ['pack', '--pack-destination', temporaryRoot, '--silent'], {cwd: process.cwd(), timeout: 60_000})
+  const npmCli = process.env.npm_execpath
+  if (!npmCli) throw new Error('npm_execpath não está disponível; execute o smoke test por npm run test:smoke.')
+  const packed = await execFile(process.execPath, [npmCli, 'pack', '--pack-destination', temporaryRoot, '--silent'], {cwd: process.cwd(), timeout: 60_000})
   const filename = packed.stdout.trim().split(/\r?\n/).at(-1)
   if (!filename?.endsWith('.tgz')) throw new Error(`npm pack não devolveu um tarball: ${packed.stdout}`)
-  await execFile(npm, ['install', '--prefix', installDirectory, '--ignore-scripts', '--no-audit', '--no-fund', join(temporaryRoot, filename)], {timeout: 120_000})
+  await execFile(process.execPath, [npmCli, 'install', '--prefix', installDirectory, '--ignore-scripts', '--no-audit', '--no-fund', join(temporaryRoot, filename)], {timeout: 120_000})
 
   const executable = join(installDirectory, 'node_modules', '.bin', process.platform === 'win32' ? 'bookclubinho.cmd' : 'bookclubinho')
   const environment = {...process.env, BOOKCLUBINHO_CONFIG_DIR: configDirectory}
   delete environment.BOOKCLUBINHO_TOKEN
   const run = async (args) => {
-    const result = await execFile(executable, args, {env: environment, timeout: 30_000})
+    const result = await execFile(executable, args, {env: environment, shell: process.platform === 'win32', timeout: 30_000})
     return JSON.parse(result.stdout)
   }
 
