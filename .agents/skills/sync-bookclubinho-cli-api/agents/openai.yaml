@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sync Bookclubinho CLI API"
+  short_description: "Regenerate commands from the OpenAPI contract"
+  default_prompt: "Use $sync-bookclubinho-cli-api to sync the CLI with the latest Bookclubinho OpenAPI contract."

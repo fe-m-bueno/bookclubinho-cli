@@ -1,0 +1,4 @@
+interface:
+  display_name: "Develop Bookclubinho CLI"
+  short_description: "Implement and maintain oclif commands"
+  default_prompt: "Use $develop-bookclubinho-cli to implement a Bookclubinho CLI change and validate it."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Use Bookclubinho CLI"
+  short_description: "Operate Bookclubinho safely from the terminal"
+  default_prompt: "Use $use-bookclubinho-cli to complete a Bookclubinho task safely from the terminal."

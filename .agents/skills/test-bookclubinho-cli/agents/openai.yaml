@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test Bookclubinho CLI"
+  short_description: "Validate CLI changes in disposable environments"
+  default_prompt: "Use $test-bookclubinho-cli to validate the Bookclubinho CLI safely in disposable environments."
