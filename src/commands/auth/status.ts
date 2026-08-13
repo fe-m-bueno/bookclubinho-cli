@@ -5,7 +5,7 @@ import {ApiClient} from '../../lib/client.js'
 import {resolveProfile} from '../../lib/config.js'
 
 export default class AuthStatus extends BaseCommand {
-  static description = 'Mostra e valida a autenticação do perfil ativo'
+  static description = "Show and validate the active profile's authentication"
   static flags = {
     offline: Flags.boolean({description: 'Não acessa a API'}),
   }

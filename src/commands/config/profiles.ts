@@ -2,7 +2,7 @@ import {BaseCommand} from '../../lib/base-command.js'
 import {configPath, loadConfig} from '../../lib/config.js'
 
 export default class ConfigProfiles extends BaseCommand {
-  static description = 'Lista os perfis configurados'
+  static description = 'List the configured profiles'
 
   async run(): Promise<unknown> {
     await this.parse(ConfigProfiles)

@@ -23,7 +23,7 @@ function parseEvent(block: string): Record<string, unknown> {
 
 export default class ChatWatch extends BaseCommand {
   static args = {'group-id': Args.string({description: 'ID do grupo', required: false})}
-  static description = 'Acompanha eventos do chat em tempo real via SSE'
+  static description = 'Follow chat events in real time via SSE'
   static flags = {
     once: Flags.boolean({description: 'Encerra após o primeiro evento'}),
   }

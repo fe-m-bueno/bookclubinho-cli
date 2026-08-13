@@ -4,9 +4,9 @@ import {operations} from '../../generated/operations.js'
 import {BaseCommand} from '../../lib/base-command.js'
 
 export default class ApiOperations extends BaseCommand {
-  static description = 'Lista as operações com comandos nativos gerados do OpenAPI'
+  static description = 'List the operations with native commands generated from OpenAPI'
   static flags = {
-    search: Flags.string({char: 's', description: 'Filtra por comando, método, rota ou descrição'}),
+    search: Flags.string({char: 's', description: 'Filter by command, method, route, or description'}),
   }
 
   async run(): Promise<unknown> {

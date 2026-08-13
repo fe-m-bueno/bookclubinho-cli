@@ -3,7 +3,7 @@ import {ApiClient} from '../lib/client.js'
 import {configPath, resolveProfile} from '../lib/config.js'
 
 export default class Doctor extends BaseCommand {
-  static description = 'Verifica configuração, conectividade e autenticação'
+  static description = 'Check configuration, connectivity, and authentication'
 
   async run(): Promise<unknown> {
     const {flags} = await this.parse(Doctor)

@@ -25,19 +25,19 @@ function flagFor(field: OperationField): Interfaces.FlagInput[string] {
 
 function buildFlags(spec: OperationSpec): Interfaces.FlagInput {
   const flags: Interfaces.FlagInput = {
-    body: Flags.string({description: 'Corpo JSON completo', exclusive: ['body-file'], helpValue: '<json>'}),
-    'body-file': Flags.file({description: 'Arquivo contendo o corpo JSON', exclusive: ['body'], exists: true, helpValue: '<arquivo>'}),
-    output: Flags.file({description: 'Grava a resposta bruta em um arquivo', helpValue: '<arquivo>'}),
-    set: Flags.string({description: 'Define campo extra do corpo (chave=valor, aceita notação com ponto)', helpValue: '<chave=valor>', multiple: true}),
+    body: Flags.string({description: 'Complete JSON body', exclusive: ['body-file'], helpValue: '<json>'}),
+    'body-file': Flags.file({description: 'File containing the JSON body', exclusive: ['body'], exists: true, helpValue: '<file>'}),
+    output: Flags.file({description: 'Write the raw response to a file', helpValue: '<file>'}),
+    set: Flags.string({description: 'Set an extra body field (key=value, dot notation accepted)', helpValue: '<key=value>', multiple: true}),
   }
-  if (spec.destructive) flags.yes = Flags.boolean({char: 'y', description: 'Confirma a ação destrutiva sem perguntar'})
+  if (spec.destructive) flags.yes = Flags.boolean({char: 'y', description: 'Confirm the destructive action without asking'})
   for (const field of spec.fields.filter((candidate) => candidate.location !== 'path')) flags[field.flag] = flagFor(field)
   return flags
 }
 
 function buildArgs(spec: OperationSpec): Interfaces.ArgInput {
   return Object.fromEntries(spec.fields.filter((field) => field.location === 'path').map((field) => [field.name, Args.string({
-    description: field.description ?? `Identificador ${field.name}`,
+    description: field.description ?? `${field.name} identifier`,
     required: false,
   })]))
 }

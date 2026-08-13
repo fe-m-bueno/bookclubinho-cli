@@ -1,29 +1,29 @@
 # Bookclubinho CLI
 
-CLI oficial do [Bookclubinho](https://github.com/fe-m-bueno/bookclubinho). Gerencie grupos, rodadas, votos, leituras, reviews, chat, encontros, badges, citações e integrações diretamente do terminal.
+The official CLI for [Bookclubinho](https://github.com/fe-m-bueno/bookclubinho). Manage groups, rounds, votes, reading, reviews, chat, meetings, badges, quotes, and integrations straight from the terminal.
 
 [![CI](https://github.com/fe-m-bueno/bookclubinho-cli/actions/workflows/test.yml/badge.svg)](https://github.com/fe-m-bueno/bookclubinho-cli/actions/workflows/test.yml)
 [![oclif](https://img.shields.io/badge/oclif-4-blue.svg)](https://oclif.io)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-## Destaques
+## Highlights
 
-- 96 comandos nativos gerados e validados contra as 117 operações OpenAPI do app.
-- Personal Access Token (`bcp_...`) com perfis independentes para produção, local ou ambientes adicionais.
-- Tabelas legíveis por padrão e `--json` em todos os comandos para scripts e agentes.
-- Prompts para escolher grupos, rodadas e encontros quando o identificador for omitido.
-- Upload multipart, download de arquivos, autocomplete e stream SSE do chat.
-- `api request` como escape hatch para endpoints de browser ou operações adicionadas depois do snapshot.
+- 96 native commands, generated and validated against the app's 117 OpenAPI operations.
+- A Personal Access Token (`bcp_...`) with independent profiles for production, local, or additional environments.
+- Readable tables by default, and `--json` on every command for scripts and agents.
+- Prompts for picking groups, rounds, and meetings when the identifier is omitted.
+- Multipart upload, file download, autocomplete, and the chat's SSE stream.
+- `api request` as an escape hatch for browser endpoints or operations added after the snapshot.
 
-## Início rápido
+## Quick start
 
-Requer Node.js 22 ou superior.
+Requires Node.js 22 or later.
 
 ```bash
 npm install -g bookclubinho-cli
 ```
 
-Salve e valide o PAT no perfil `production`; o prompt não ecoa o segredo:
+Save and validate the PAT in the `production` profile; the prompt does not echo the secret:
 
 ```bash
 bookclubinho auth login
@@ -34,15 +34,15 @@ bookclubinho meetings upcoming
 bookclubinho doctor
 ```
 
-Use `bookclubinho <tópico> <comando> --help` para ver os campos derivados do contrato da API.
+Use `bookclubinho <topic> <command> --help` to see the fields derived from the API contract.
 
-## Autenticação e perfis
+## Authentication and profiles
 
-O CLI usa `Authorization: Bearer bcp_...`. O PAT é criado pela sessão autenticada do Bookclubinho e exibido apenas uma vez. Depois, execute `bookclubinho auth login` e cole o token no prompt oculto.
+The CLI uses `Authorization: Bearer bcp_...`. The PAT is created by an authenticated Bookclubinho session and shown only once. After that, run `bookclubinho auth login` and paste the token into the hidden prompt.
 
-Por padrão, a configuração fica em `~/.config/bookclubinho/config.json`, com diretório `0700` e arquivo `0600`. Para automações, não grave o segredo: use `BOOKCLUBINHO_TOKEN`.
+By default, the configuration lives at `~/.config/bookclubinho/config.json`, with the directory at `0700` and the file at `0600`. For automation, don't write the secret to disk: use `BOOKCLUBINHO_TOKEN`.
 
-Para configurar um ambiente local:
+To set up a local environment:
 
 ```bash
 bookclubinho config set local --api-url http://localhost:8000
@@ -50,7 +50,7 @@ bookclubinho auth login --profile local
 bookclubinho config use local
 ```
 
-Para usar um ambiente temporário sem alterar arquivos:
+To use a temporary environment without touching any files:
 
 ```bash
 BOOKCLUBINHO_API_URL=https://api.example.com \
@@ -58,44 +58,24 @@ BOOKCLUBINHO_TOKEN=bcp_... \
 bookclubinho users me --json
 ```
 
-Precedência: flags `--profile`/`--api-url`, variáveis de ambiente e, por fim, configuração salva. Nunca inclua PATs em commits, logs ou exemplos reais.
+Precedence: the `--profile`/`--api-url` flags, then environment variables, and finally the saved configuration. Never include PATs in commits, logs, or real examples.
 
-## Desenvolvimento
+## Development
 
 ```bash
 npm ci
 npm run sync:api -- http://localhost:8000/openapi.json
-npm run generate  # regenera os comandos a partir de openapi/bookclubinho.json
-npm test          # build, testes de contrato/integração e lint
-npm run test:smoke # empacota e instala em ambiente temporário com API mockada
-BOOKCLUBINHO_BACKEND_DIR=../bookclubinho/backend npm run test:e2e # usa backend/.env.e2e
+npm run generate  # regenerates the commands from openapi/bookclubinho.json
+npm test          # build, contract/integration tests, and lint
+npm run test:smoke # packs and installs into a temporary environment with a mocked API
+BOOKCLUBINHO_BACKEND_DIR=../bookclubinho/backend npm run test:e2e # uses backend/.env.e2e
 npm audit
 npm pack --dry-run
 ```
 
-As operações de autenticação exclusivas da sessão de navegador não viram comandos PAT. Elas continuam acessíveis de forma explícita por `bookclubinho api request` quando houver um contexto compatível.
+Authentication operations exclusive to the browser session do not become PAT commands. They remain explicitly reachable through `bookclubinho api request` when a compatible context exists.
 
-<!-- toc -->
-* [Bookclubinho CLI](#bookclubinho-cli)
-* [Usage](#usage)
-* [Commands](#commands)
-<!-- tocstop -->
-# Usage
-<!-- usage -->
-```sh-session
-$ npm install -g bookclubinho-cli
-$ bookclubinho COMMAND
-running command...
-$ bookclubinho (--version)
-bookclubinho-cli/0.1.0 linux-x64 node-v22.22.2
-$ bookclubinho --help [COMMAND]
-USAGE
-  $ bookclubinho COMMAND
-...
-```
-<!-- usagestop -->
-# Commands
-<!-- commands -->
+> **Note on the command reference below:** everything between the `<!-- commands -->
 * [`bookclubinho api operations`](#bookclubinho-api-operations)
 * [`bookclubinho api request METHOD PATH`](#bookclubinho-api-request-method-path)
 * [`bookclubinho auth login`](#bookclubinho-auth-login)
@@ -208,35 +188,35 @@ USAGE
 
 ## `bookclubinho api operations`
 
-Lista as operações com comandos nativos gerados do OpenAPI
+List the operations with native commands generated from OpenAPI
 
 ```
 USAGE
-  $ bookclubinho api operations [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [-s <value>]
+  $ bookclubinho api operations [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [-s <value>]
 
 FLAGS
-  -p, --profile=<nome>   Perfil de configuração
-  -s, --search=<value>   Filtra por comando, método, rota ou descrição
-      --api-url=<url>    Sobrescreve a URL da API para esta execução
-      --timeout=<value>  [default: 30] Timeout da API em segundos
+  -p, --profile=<name>   Configuration profile
+  -s, --search=<value>   Filter by command, method, route, or description
+      --api-url=<url>    Override the API URL for this run
+      --timeout=<value>  [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
 
 DESCRIPTION
-  Lista as operações com comandos nativos gerados do OpenAPI
+  List the operations with native commands generated from OpenAPI
 ```
 
 _See code: [src/commands/api/operations.ts](https://github.com/fe-m-bueno/bookclubinho-cli/blob/v0.1.0/src/commands/api/operations.ts)_
 
 ## `bookclubinho api request METHOD PATH`
 
-Faz uma requisição de baixo nível, inclusive para endpoints novos
+Make a low-level request, including to new endpoints
 
 ```
 USAGE
-  $ bookclubinho api request METHOD PATH [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--anonymous]
-    [--body <json> | --body-file <arquivo>] [--content-type <value>] [--field <value>...] [--file <value>...] [--header
+  $ bookclubinho api request METHOD PATH [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--anonymous]
+    [--body <json> | --body-file <file>] [--content-type <value>] [--field <value>...] [--file <value>...] [--header
     <value>...] [--output <value>] [-q <value>...]
 
 ARGUMENTS
@@ -244,24 +224,24 @@ ARGUMENTS
   PATH    Rota absoluta, por exemplo /api/v1/users/me
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-  -q, --query=<value>...      Query string chave=valor
-      --anonymous             Não exige nem envia PAT
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON
-      --body-file=<arquivo>   Arquivo com o corpo
-      --content-type=<value>  [default: application/json] Content-Type do corpo
-      --field=<value>...      Campo de formulário chave=valor
-      --file=<value>...       Arquivo multipart campo=caminho
-      --header=<value>...     Header nome=valor
-      --output=<value>        Grava resposta bruta em arquivo
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>        Configuration profile
+  -q, --query=<value>...      Query string key=value
+      --anonymous             Neither require nor send a PAT
+      --api-url=<url>         Override the API URL for this run
+      --body=<json>           JSON body
+      --body-file=<file>      File containing the body
+      --content-type=<value>  [default: application/json] The body's Content-Type
+      --field=<value>...      Form field key=value
+      --file=<value>...       Multipart file field=path
+      --header=<value>...     Header name=value
+      --output=<value>        Write the raw response to a file
+      --timeout=<value>       [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
 
 DESCRIPTION
-  Faz uma requisição de baixo nível, inclusive para endpoints novos
+  Make a low-level request, including to new endpoints
 
 EXAMPLES
   $ bookclubinho api request GET /api/v1/users/me
@@ -273,25 +253,25 @@ _See code: [src/commands/api/request.ts](https://github.com/fe-m-bueno/bookclubi
 
 ## `bookclubinho auth login`
 
-Autentica um perfil usando Personal Access Token
+Authenticate a profile using a Personal Access Token
 
 ```
 USAGE
-  $ bookclubinho auth login [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--no-verify] [--token
+  $ bookclubinho auth login [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--no-verify] [--token
     <bcp_...>]
 
 FLAGS
-  -p, --profile=<nome>   Perfil de configuração
-      --api-url=<url>    Sobrescreve a URL da API para esta execução
+  -p, --profile=<name>   Configuration profile
+      --api-url=<url>    Override the API URL for this run
       --no-verify        Salva sem validar o token na API
-      --timeout=<value>  [default: 30] Timeout da API em segundos
+      --timeout=<value>  [default: 30] API timeout in seconds
       --token=<bcp_...>  PAT (prefira o prompt para não deixar o segredo no histórico)
 
 GLOBAL FLAGS
   --json  Format output as json.
 
 DESCRIPTION
-  Autentica um perfil usando Personal Access Token
+  Authenticate a profile using a Personal Access Token
 
 EXAMPLES
   $ bookclubinho auth login
@@ -305,45 +285,45 @@ _See code: [src/commands/auth/login.ts](https://github.com/fe-m-bueno/bookclubin
 
 ## `bookclubinho auth logout`
 
-Remove o PAT armazenado no perfil
+Remove the PAT stored in the profile
 
 ```
 USAGE
-  $ bookclubinho auth logout [--json] [--api-url <url>] [-p <nome>] [--timeout <value>]
+  $ bookclubinho auth logout [--json] [--api-url <url>] [-p <name>] [--timeout <value>]
 
 FLAGS
-  -p, --profile=<nome>   Perfil de configuração
-      --api-url=<url>    Sobrescreve a URL da API para esta execução
-      --timeout=<value>  [default: 30] Timeout da API em segundos
+  -p, --profile=<name>   Configuration profile
+      --api-url=<url>    Override the API URL for this run
+      --timeout=<value>  [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
 
 DESCRIPTION
-  Remove o PAT armazenado no perfil
+  Remove the PAT stored in the profile
 ```
 
 _See code: [src/commands/auth/logout.ts](https://github.com/fe-m-bueno/bookclubinho-cli/blob/v0.1.0/src/commands/auth/logout.ts)_
 
 ## `bookclubinho auth status`
 
-Mostra e valida a autenticação do perfil ativo
+Show and validate the active profile's authentication
 
 ```
 USAGE
-  $ bookclubinho auth status [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--offline]
+  $ bookclubinho auth status [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--offline]
 
 FLAGS
-  -p, --profile=<nome>   Perfil de configuração
-      --api-url=<url>    Sobrescreve a URL da API para esta execução
+  -p, --profile=<name>   Configuration profile
+      --api-url=<url>    Override the API URL for this run
       --offline          Não acessa a API
-      --timeout=<value>  [default: 30] Timeout da API em segundos
+      --timeout=<value>  [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
 
 DESCRIPTION
-  Mostra e valida a autenticação do perfil ativo
+  Show and validate the active profile's authentication
 ```
 
 _See code: [src/commands/auth/status.ts](https://github.com/fe-m-bueno/bookclubinho-cli/blob/v0.1.0/src/commands/auth/status.ts)_
@@ -385,20 +365,20 @@ Badges do grupo
 
 ```
 USAGE
-  $ bookclubinho badges group [GROUP_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho badges group [GROUP_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [GROUP_ID]  Identificador group_id
+  [GROUP_ID]  group_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -418,17 +398,17 @@ Catálogo de badges
 
 ```
 USAGE
-  $ bookclubinho badges list [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json> |
-    --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho badges list [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json> |
+    --body-file <file>] [--output <file>] [--set <key=value>...]
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -448,17 +428,17 @@ Meus badges
 
 ```
 USAGE
-  $ bookclubinho badges mine [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json> |
-    --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho badges mine [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json> |
+    --body-file <file>] [--output <file>] [--set <key=value>...]
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -478,20 +458,20 @@ Progresso em um badge
 
 ```
 USAGE
-  $ bookclubinho badges progress [SLUG] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json> |
-    --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho badges progress [SLUG] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json> |
+    --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [SLUG]  Identificador slug
+  [SLUG]  slug identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -511,19 +491,19 @@ Badges recentes
 
 ```
 USAGE
-  $ bookclubinho badges recent [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json> |
-    --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--limit <valor>] [--within-days <valor>]
+  $ bookclubinho badges recent [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json> |
+    --body-file <file>] [--output <file>] [--set <key=value>...] [--limit <valor>] [--within-days <valor>]
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --limit=<valor>         Parâmetro limit
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
-      --within-days=<valor>   Parâmetro within_days
+  -p, --profile=<name>       Configuration profile
+      --api-url=<url>        Override the API URL for this run
+      --body=<json>          Complete JSON body
+      --body-file=<file>     File containing the JSON body
+      --limit=<valor>        Parâmetro limit
+      --output=<file>        Write the raw response to a file
+      --set=<key=value>...   Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>      [default: 30] API timeout in seconds
+      --within-days=<valor>  Parâmetro within_days
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -543,20 +523,20 @@ Detalhar livro por slug
 
 ```
 USAGE
-  $ bookclubinho books get [SLUG] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json> |
-    --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho books get [SLUG] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json> |
+    --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [SLUG]  Identificador slug
+  [SLUG]  slug identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -576,19 +556,19 @@ Buscar livros
 
 ```
 USAGE
-  $ bookclubinho books search --q <valor> [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body
-    <json> | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--limit <valor>]
+  $ bookclubinho books search --q <valor> [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body
+    <json> | --body-file <file>] [--output <file>] [--set <key=value>...] [--limit <valor>]
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --limit=<valor>         Parâmetro limit
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --q=<valor>             (required) Parâmetro q
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --limit=<valor>       Parâmetro limit
+      --output=<file>       Write the raw response to a file
+      --q=<valor>           (required) Parâmetro q
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -608,21 +588,21 @@ Apagar mensagem
 
 ```
 USAGE
-  $ bookclubinho chat delete [MESSAGE_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body
-    <json> | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [-y]
+  $ bookclubinho chat delete [MESSAGE_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body
+    <json> | --body-file <file>] [--output <file>] [--set <key=value>...] [-y]
 
 ARGUMENTS
-  [MESSAGE_ID]  Identificador message_id
+  [MESSAGE_ID]  message_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-  -y, --yes                   Confirma a ação destrutiva sem perguntar
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+  -y, --yes                 Confirm the destructive action without asking
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -642,23 +622,23 @@ Editar mensagem
 
 ```
 USAGE
-  $ bookclubinho chat edit [MESSAGE_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body
-    <json> | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--content-text <valor>]
-    [--content-rich-json <valor>]
+  $ bookclubinho chat edit [MESSAGE_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body
+    <json> | --body-file <file>] [--output <file>] [--set <key=value>...] [--content-text <valor>] [--content-rich-json
+    <valor>]
 
 ARGUMENTS
-  [MESSAGE_ID]  Identificador message_id
+  [MESSAGE_ID]  message_id identifier
 
 FLAGS
-  -p, --profile=<nome>             Perfil de configuração
-      --api-url=<url>              Sobrescreve a URL da API para esta execução
-      --body=<json>                Corpo JSON completo
-      --body-file=<arquivo>        Arquivo contendo o corpo JSON
+  -p, --profile=<name>             Configuration profile
+      --api-url=<url>              Override the API URL for this run
+      --body=<json>                Complete JSON body
+      --body-file=<file>           File containing the JSON body
       --content-rich-json=<valor>  Campo content_rich_json
       --content-text=<valor>       Campo content_text
-      --output=<arquivo>           Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...       Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>            [default: 30] Timeout da API em segundos
+      --output=<file>              Write the raw response to a file
+      --set=<key=value>...         Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>            [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -678,20 +658,20 @@ Buscar mensagem
 
 ```
 USAGE
-  $ bookclubinho chat get [MESSAGE_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body
-    <json> | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho chat get [MESSAGE_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body
+    <json> | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [MESSAGE_ID]  Identificador message_id
+  [MESSAGE_ID]  message_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -711,25 +691,25 @@ Listar mensagens do grupo
 
 ```
 USAGE
-  $ bookclubinho chat list [GROUP_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--cursor <valor>] [--limit <valor>]
-    [--round-id <valor>] [--reference-type <valor>]
+  $ bookclubinho chat list [GROUP_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...] [--cursor <valor>] [--limit <valor>] [--round-id
+    <valor>] [--reference-type <valor>]
 
 ARGUMENTS
-  [GROUP_ID]  Identificador group_id
+  [GROUP_ID]  group_id identifier
 
 FLAGS
-  -p, --profile=<nome>          Perfil de configuração
-      --api-url=<url>           Sobrescreve a URL da API para esta execução
-      --body=<json>             Corpo JSON completo
-      --body-file=<arquivo>     Arquivo contendo o corpo JSON
+  -p, --profile=<name>          Configuration profile
+      --api-url=<url>           Override the API URL for this run
+      --body=<json>             Complete JSON body
+      --body-file=<file>        File containing the JSON body
       --cursor=<valor>          ISO8601 timestamp cursor
       --limit=<valor>           Parâmetro limit
-      --output=<arquivo>        Grava a resposta bruta em um arquivo
+      --output=<file>           Write the raw response to a file
       --reference-type=<valor>  Parâmetro reference_type
       --round-id=<valor>        Parâmetro round_id
-      --set=<chave=valor>...    Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>         [default: 30] Timeout da API em segundos
+      --set=<key=value>...      Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>         [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -749,21 +729,21 @@ Toggle reaction
 
 ```
 USAGE
-  $ bookclubinho chat react [MESSAGE_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body
-    <json> | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--emoji <valor>]
+  $ bookclubinho chat react [MESSAGE_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body
+    <json> | --body-file <file>] [--output <file>] [--set <key=value>...] [--emoji <valor>]
 
 ARGUMENTS
-  [MESSAGE_ID]  Identificador message_id
+  [MESSAGE_ID]  message_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --emoji=<valor>         Campo emoji
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --emoji=<valor>       Campo emoji
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -783,20 +763,20 @@ Listar reactions
 
 ```
 USAGE
-  $ bookclubinho chat reactions [MESSAGE_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body
-    <json> | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho chat reactions [MESSAGE_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body
+    <json> | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [MESSAGE_ID]  Identificador message_id
+  [MESSAGE_ID]  message_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -816,22 +796,22 @@ Remover reaction
 
 ```
 USAGE
-  $ bookclubinho chat remove-reaction [MESSAGE_ID] [EMOJI] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>]
-    [--body <json> | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [-y]
+  $ bookclubinho chat remove-reaction [MESSAGE_ID] [EMOJI] [--json] [--api-url <url>] [-p <name>] [--timeout <value>]
+    [--body <json> | --body-file <file>] [--output <file>] [--set <key=value>...] [-y]
 
 ARGUMENTS
-  [MESSAGE_ID]  Identificador message_id
-  [EMOJI]       Identificador emoji
+  [MESSAGE_ID]  message_id identifier
+  [EMOJI]       emoji identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-  -y, --yes                   Confirma a ação destrutiva sem perguntar
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+  -y, --yes                 Confirm the destructive action without asking
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -851,24 +831,23 @@ Denunciar mensagem
 
 ```
 USAGE
-  $ bookclubinho chat report [MESSAGE_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body
-    <json> | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [-y] [--group-id <valor>] [--reason
-    <valor>]
+  $ bookclubinho chat report [MESSAGE_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body
+    <json> | --body-file <file>] [--output <file>] [--set <key=value>...] [-y] [--group-id <valor>] [--reason <valor>]
 
 ARGUMENTS
-  [MESSAGE_ID]  Identificador message_id
+  [MESSAGE_ID]  message_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-  -y, --yes                   Confirma a ação destrutiva sem perguntar
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --group-id=<valor>      Campo group_id
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --reason=<valor>        Campo reason
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+  -y, --yes                 Confirm the destructive action without asking
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --group-id=<valor>    Campo group_id
+      --output=<file>       Write the raw response to a file
+      --reason=<valor>      Campo reason
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -888,35 +867,35 @@ Enviar mensagem
 
 ```
 USAGE
-  $ bookclubinho chat send [GROUP_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--content-type <valor>] [--content-text
-    <valor>] [--content-rich-json <valor>] [--media-key <valor>] [--thumbnail-key <valor>] [--media-url <valor>]
+  $ bookclubinho chat send [GROUP_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...] [--content-type <valor>] [--content-text <valor>]
+    [--content-rich-json <valor>] [--media-key <valor>] [--thumbnail-key <valor>] [--media-url <valor>]
     [--reference-type <valor>] [--reference-value <valor>] [--is-spoiler] [--spoiler-chapter <valor>]
     [--parent-message-id <valor>] [--round-id <valor>]
 
 ARGUMENTS
-  [GROUP_ID]  Identificador group_id
+  [GROUP_ID]  group_id identifier
 
 FLAGS
-  -p, --profile=<nome>             Perfil de configuração
-      --api-url=<url>              Sobrescreve a URL da API para esta execução
-      --body=<json>                Corpo JSON completo
-      --body-file=<arquivo>        Arquivo contendo o corpo JSON
+  -p, --profile=<name>             Configuration profile
+      --api-url=<url>              Override the API URL for this run
+      --body=<json>                Complete JSON body
+      --body-file=<file>           File containing the JSON body
       --content-rich-json=<valor>  Campo content_rich_json
       --content-text=<valor>       Campo content_text
       --content-type=<valor>       Campo content_type
       --[no-]is-spoiler            Campo is_spoiler
       --media-key=<valor>          Campo media_key
       --media-url=<valor>          Campo media_url
-      --output=<arquivo>           Grava a resposta bruta em um arquivo
+      --output=<file>              Write the raw response to a file
       --parent-message-id=<valor>  Campo parent_message_id
       --reference-type=<valor>     Campo reference_type
       --reference-value=<valor>    Campo reference_value
       --round-id=<valor>           Campo round_id
-      --set=<chave=valor>...       Define campo extra do corpo (chave=valor, aceita notação com ponto)
+      --set=<key=value>...         Set an extra body field (key=value, dot notation accepted)
       --spoiler-chapter=<valor>    Campo spoiler_chapter
       --thumbnail-key=<valor>      Campo thumbnail_key
-      --timeout=<value>            [default: 30] Timeout da API em segundos
+      --timeout=<value>            [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -936,20 +915,20 @@ Indicador de digitação
 
 ```
 USAGE
-  $ bookclubinho chat typing [GROUP_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho chat typing [GROUP_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [GROUP_ID]  Identificador group_id
+  [GROUP_ID]  group_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -965,146 +944,146 @@ _See code: [src/commands/chat/typing.ts](https://github.com/fe-m-bueno/bookclubi
 
 ## `bookclubinho chat watch [GROUP-ID]`
 
-Acompanha eventos do chat em tempo real via SSE
+Follow chat events in real time via SSE
 
 ```
 USAGE
-  $ bookclubinho chat watch [GROUP-ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--once]
+  $ bookclubinho chat watch [GROUP-ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--once]
 
 ARGUMENTS
   [GROUP-ID]  ID do grupo
 
 FLAGS
-  -p, --profile=<nome>   Perfil de configuração
-      --api-url=<url>    Sobrescreve a URL da API para esta execução
+  -p, --profile=<name>   Configuration profile
+      --api-url=<url>    Override the API URL for this run
       --once             Encerra após o primeiro evento
-      --timeout=<value>  [default: 30] Timeout da API em segundos
+      --timeout=<value>  [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
 
 DESCRIPTION
-  Acompanha eventos do chat em tempo real via SSE
+  Follow chat events in real time via SSE
 ```
 
 _See code: [src/commands/chat/watch.ts](https://github.com/fe-m-bueno/bookclubinho-cli/blob/v0.1.0/src/commands/chat/watch.ts)_
 
 ## `bookclubinho config profiles`
 
-Lista os perfis configurados
+List the configured profiles
 
 ```
 USAGE
-  $ bookclubinho config profiles [--json] [--api-url <url>] [-p <nome>] [--timeout <value>]
+  $ bookclubinho config profiles [--json] [--api-url <url>] [-p <name>] [--timeout <value>]
 
 FLAGS
-  -p, --profile=<nome>   Perfil de configuração
-      --api-url=<url>    Sobrescreve a URL da API para esta execução
-      --timeout=<value>  [default: 30] Timeout da API em segundos
+  -p, --profile=<name>   Configuration profile
+      --api-url=<url>    Override the API URL for this run
+      --timeout=<value>  [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
 
 DESCRIPTION
-  Lista os perfis configurados
+  List the configured profiles
 ```
 
 _See code: [src/commands/config/profiles.ts](https://github.com/fe-m-bueno/bookclubinho-cli/blob/v0.1.0/src/commands/config/profiles.ts)_
 
 ## `bookclubinho config remove NAME`
 
-Remove um perfil e seu PAT armazenado
+Remove a profile and its stored PAT
 
 ```
 USAGE
-  $ bookclubinho config remove NAME [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [-y]
+  $ bookclubinho config remove NAME [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [-y]
 
 ARGUMENTS
   NAME  Nome do perfil
 
 FLAGS
-  -p, --profile=<nome>   Perfil de configuração
+  -p, --profile=<name>   Configuration profile
   -y, --yes              Confirma sem perguntar
-      --api-url=<url>    Sobrescreve a URL da API para esta execução
-      --timeout=<value>  [default: 30] Timeout da API em segundos
+      --api-url=<url>    Override the API URL for this run
+      --timeout=<value>  [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
 
 DESCRIPTION
-  Remove um perfil e seu PAT armazenado
+  Remove a profile and its stored PAT
 ```
 
 _See code: [src/commands/config/remove.ts](https://github.com/fe-m-bueno/bookclubinho-cli/blob/v0.1.0/src/commands/config/remove.ts)_
 
 ## `bookclubinho config set NAME`
 
-Cria ou atualiza um perfil
+Create or update a profile
 
 ```
 USAGE
-  $ bookclubinho config set NAME --api-url <url> [--json] [-p <nome>] [--timeout <value>]
+  $ bookclubinho config set NAME --api-url <url> [--json] [-p <name>] [--timeout <value>]
 
 ARGUMENTS
   NAME  Nome do perfil
 
 FLAGS
-  -p, --profile=<nome>   Perfil de configuração
+  -p, --profile=<name>   Configuration profile
       --api-url=<url>    (required) URL base da API
-      --timeout=<value>  [default: 30] Timeout da API em segundos
+      --timeout=<value>  [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
 
 DESCRIPTION
-  Cria ou atualiza um perfil
+  Create or update a profile
 ```
 
 _See code: [src/commands/config/set.ts](https://github.com/fe-m-bueno/bookclubinho-cli/blob/v0.1.0/src/commands/config/set.ts)_
 
 ## `bookclubinho config use [NAME]`
 
-Seleciona o perfil padrão
+Select the default profile
 
 ```
 USAGE
-  $ bookclubinho config use [NAME] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>]
+  $ bookclubinho config use [NAME] [--json] [--api-url <url>] [-p <name>] [--timeout <value>]
 
 ARGUMENTS
   [NAME]  Nome do perfil
 
 FLAGS
-  -p, --profile=<nome>   Perfil de configuração
-      --api-url=<url>    Sobrescreve a URL da API para esta execução
-      --timeout=<value>  [default: 30] Timeout da API em segundos
+  -p, --profile=<name>   Configuration profile
+      --api-url=<url>    Override the API URL for this run
+      --timeout=<value>  [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
 
 DESCRIPTION
-  Seleciona o perfil padrão
+  Select the default profile
 ```
 
 _See code: [src/commands/config/use.ts](https://github.com/fe-m-bueno/bookclubinho-cli/blob/v0.1.0/src/commands/config/use.ts)_
 
 ## `bookclubinho doctor`
 
-Verifica configuração, conectividade e autenticação
+Check configuration, connectivity, and authentication
 
 ```
 USAGE
-  $ bookclubinho doctor [--json] [--api-url <url>] [-p <nome>] [--timeout <value>]
+  $ bookclubinho doctor [--json] [--api-url <url>] [-p <name>] [--timeout <value>]
 
 FLAGS
-  -p, --profile=<nome>   Perfil de configuração
-      --api-url=<url>    Sobrescreve a URL da API para esta execução
-      --timeout=<value>  [default: 30] Timeout da API em segundos
+  -p, --profile=<name>   Configuration profile
+      --api-url=<url>    Override the API URL for this run
+      --timeout=<value>  [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
 
 DESCRIPTION
-  Verifica configuração, conectividade e autenticação
+  Check configuration, connectivity, and authentication
 ```
 
 _See code: [src/commands/doctor.ts](https://github.com/fe-m-bueno/bookclubinho-cli/blob/v0.1.0/src/commands/doctor.ts)_
@@ -1115,17 +1094,17 @@ Lista de gêneros literários
 
 ```
 USAGE
-  $ bookclubinho genres list [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json> |
-    --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho genres list [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json> |
+    --body-file <file>] [--output <file>] [--set <key=value>...]
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -1145,21 +1124,21 @@ Criar novo grupo
 
 ```
 USAGE
-  $ bookclubinho groups create [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json> |
-    --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--name <valor>] [--description <valor>]
-    [--photo <valor>]
+  $ bookclubinho groups create [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json> |
+    --body-file <file>] [--output <file>] [--set <key=value>...] [--name <valor>] [--description <valor>] [--photo
+    <valor>]
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --description=<valor>   Campo description
-      --name=<valor>          Campo name
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --photo=<valor>         Campo photo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>       Configuration profile
+      --api-url=<url>        Override the API URL for this run
+      --body=<json>          Complete JSON body
+      --body-file=<file>     File containing the JSON body
+      --description=<valor>  Campo description
+      --name=<valor>         Campo name
+      --output=<file>        Write the raw response to a file
+      --photo=<valor>        Campo photo
+      --set=<key=value>...   Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>      [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -1179,21 +1158,21 @@ Deletar grupo
 
 ```
 USAGE
-  $ bookclubinho groups delete [GROUP_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [-y]
+  $ bookclubinho groups delete [GROUP_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...] [-y]
 
 ARGUMENTS
-  [GROUP_ID]  Identificador group_id
+  [GROUP_ID]  group_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-  -y, --yes                   Confirma a ação destrutiva sem perguntar
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+  -y, --yes                 Confirm the destructive action without asking
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -1213,20 +1192,20 @@ Detalhar grupo
 
 ```
 USAGE
-  $ bookclubinho groups get [GROUP_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho groups get [GROUP_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [GROUP_ID]  Identificador group_id
+  [GROUP_ID]  group_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -1246,18 +1225,18 @@ Entrar em um grupo via codigo
 
 ```
 USAGE
-  $ bookclubinho groups join [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json> |
-    --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--invite-code <valor>]
+  $ bookclubinho groups join [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json> |
+    --body-file <file>] [--output <file>] [--set <key=value>...] [--invite-code <valor>]
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --invite-code=<valor>   Campo invite_code
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>       Configuration profile
+      --api-url=<url>        Override the API URL for this run
+      --body=<json>          Complete JSON body
+      --body-file=<file>     File containing the JSON body
+      --invite-code=<valor>  Campo invite_code
+      --output=<file>        Write the raw response to a file
+      --set=<key=value>...   Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>      [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -1277,21 +1256,21 @@ Sair do grupo
 
 ```
 USAGE
-  $ bookclubinho groups leave [GROUP_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [-y]
+  $ bookclubinho groups leave [GROUP_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...] [-y]
 
 ARGUMENTS
-  [GROUP_ID]  Identificador group_id
+  [GROUP_ID]  group_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-  -y, --yes                   Confirma a ação destrutiva sem perguntar
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+  -y, --yes                 Confirm the destructive action without asking
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -1311,17 +1290,17 @@ Listar grupos do usuario
 
 ```
 USAGE
-  $ bookclubinho groups list [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json> |
-    --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho groups list [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json> |
+    --body-file <file>] [--output <file>] [--set <key=value>...]
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -1341,20 +1320,20 @@ Obter URL do QR code
 
 ```
 USAGE
-  $ bookclubinho groups qr [GROUP_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho groups qr [GROUP_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [GROUP_ID]  Identificador group_id
+  [GROUP_ID]  group_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -1374,20 +1353,20 @@ Regenerar codigo de convite
 
 ```
 USAGE
-  $ bookclubinho groups regenerate-code [GROUP_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho groups regenerate-code [GROUP_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [GROUP_ID]  Identificador group_id
+  [GROUP_ID]  group_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -1407,22 +1386,22 @@ Remover membro do grupo
 
 ```
 USAGE
-  $ bookclubinho groups remove-member [GROUP_ID] [USER_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>]
-    [--body <json> | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [-y]
+  $ bookclubinho groups remove-member [GROUP_ID] [USER_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>]
+    [--body <json> | --body-file <file>] [--output <file>] [--set <key=value>...] [-y]
 
 ARGUMENTS
-  [GROUP_ID]  Identificador group_id
-  [USER_ID]   Identificador user_id
+  [GROUP_ID]  group_id identifier
+  [USER_ID]   user_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-  -y, --yes                   Confirma a ação destrutiva sem perguntar
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+  -y, --yes                 Confirm the destructive action without asking
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -1442,24 +1421,24 @@ Atualizar grupo
 
 ```
 USAGE
-  $ bookclubinho groups update [GROUP_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--name <valor>] [--description <valor>]
-    [--photo <valor>]
+  $ bookclubinho groups update [GROUP_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...] [--name <valor>] [--description <valor>] [--photo
+    <valor>]
 
 ARGUMENTS
-  [GROUP_ID]  Identificador group_id
+  [GROUP_ID]  group_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --description=<valor>   Campo description
-      --name=<valor>          Campo name
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --photo=<valor>         Campo photo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>       Configuration profile
+      --api-url=<url>        Override the API URL for this run
+      --body=<json>          Complete JSON body
+      --body-file=<file>     File containing the JSON body
+      --description=<valor>  Campo description
+      --name=<valor>         Campo name
+      --output=<file>        Write the raw response to a file
+      --photo=<valor>        Campo photo
+      --set=<key=value>...   Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>      [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -1479,22 +1458,22 @@ Atualizar role de membro
 
 ```
 USAGE
-  $ bookclubinho groups update-member [GROUP_ID] [USER_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>]
-    [--body <json> | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--role <valor>]
+  $ bookclubinho groups update-member [GROUP_ID] [USER_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>]
+    [--body <json> | --body-file <file>] [--output <file>] [--set <key=value>...] [--role <valor>]
 
 ARGUMENTS
-  [GROUP_ID]  Identificador group_id
-  [USER_ID]   Identificador user_id
+  [GROUP_ID]  group_id identifier
+  [USER_ID]   user_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --role=<valor>          Campo role
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --role=<valor>        Campo role
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -1514,20 +1493,20 @@ Validar codigo de convite
 
 ```
 USAGE
-  $ bookclubinho groups validate-invite [CODE] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json> |
-    --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho groups validate-invite [CODE] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json> |
+    --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [CODE]  Identificador code
+  [CODE]  code identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -1547,18 +1526,18 @@ Conectar conta Hardcover
 
 ```
 USAGE
-  $ bookclubinho hardcover connect [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json> |
-    --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--token <valor>]
+  $ bookclubinho hardcover connect [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json> |
+    --body-file <file>] [--output <file>] [--set <key=value>...] [--token <valor>]
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
-      --token=<valor>         Campo token
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
+      --token=<valor>       Campo token
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -1578,18 +1557,18 @@ Desconectar conta Hardcover
 
 ```
 USAGE
-  $ bookclubinho hardcover disconnect [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json> |
-    --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [-y]
+  $ bookclubinho hardcover disconnect [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json> |
+    --body-file <file>] [--output <file>] [--set <key=value>...] [-y]
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-  -y, --yes                   Confirma a ação destrutiva sem perguntar
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+  -y, --yes                 Confirm the destructive action without asking
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -1609,17 +1588,17 @@ Status da integração Hardcover
 
 ```
 USAGE
-  $ bookclubinho hardcover status [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json> |
-    --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho hardcover status [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json> |
+    --body-file <file>] [--output <file>] [--set <key=value>...]
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -1639,18 +1618,18 @@ Toggle auto-sync Hardcover
 
 ```
 USAGE
-  $ bookclubinho hardcover sync [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json> |
-    --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--auto-sync-hardcover]
+  $ bookclubinho hardcover sync [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json> |
+    --body-file <file>] [--output <file>] [--set <key=value>...] [--auto-sync-hardcover]
 
 FLAGS
-  -p, --profile=<nome>            Perfil de configuração
-      --api-url=<url>             Sobrescreve a URL da API para esta execução
+  -p, --profile=<name>            Configuration profile
+      --api-url=<url>             Override the API URL for this run
       --[no-]auto-sync-hardcover  Campo auto_sync_hardcover
-      --body=<json>               Corpo JSON completo
-      --body-file=<arquivo>       Arquivo contendo o corpo JSON
-      --output=<arquivo>          Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...      Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>           [default: 30] Timeout da API em segundos
+      --body=<json>               Complete JSON body
+      --body-file=<file>          File containing the JSON body
+      --output=<file>             Write the raw response to a file
+      --set=<key=value>...        Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>           [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -1690,18 +1669,18 @@ Buscar metadados Open Graph de uma URL
 
 ```
 USAGE
-  $ bookclubinho links preview --url <valor> [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body
-    <json> | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho links preview --url <valor> [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body
+    <json> | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
-      --url=<valor>           (required) Parâmetro url
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
+      --url=<valor>         (required) Parâmetro url
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -1721,21 +1700,21 @@ Upload de mídia para o chat
 
 ```
 USAGE
-  $ bookclubinho media upload [GROUP_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--file <valor>]
+  $ bookclubinho media upload [GROUP_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...] [--file <valor>]
 
 ARGUMENTS
-  [GROUP_ID]  Identificador group_id
+  [GROUP_ID]  group_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --file=<valor>          Campo file
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --file=<valor>        Campo file
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -1755,20 +1734,20 @@ Download .ics
 
 ```
 USAGE
-  $ bookclubinho meetings calendar [MEETING_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body
-    <json> | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho meetings calendar [MEETING_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body
+    <json> | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [MEETING_ID]  Identificador meeting_id
+  [MEETING_ID]  meeting_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -1788,28 +1767,28 @@ Criar encontro
 
 ```
 USAGE
-  $ bookclubinho meetings create [GROUP_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--title <valor>] [--description <valor>]
-    [--location <valor>] [--meeting-type <valor>] [--virtual-link <valor>] [--scheduled-at <valor>] [--duration-minutes
-    <valor>] [--round-id <valor>]
+  $ bookclubinho meetings create [GROUP_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...] [--title <valor>] [--description <valor>] [--location
+    <valor>] [--meeting-type <valor>] [--virtual-link <valor>] [--scheduled-at <valor>] [--duration-minutes <valor>]
+    [--round-id <valor>]
 
 ARGUMENTS
-  [GROUP_ID]  Identificador group_id
+  [GROUP_ID]  group_id identifier
 
 FLAGS
-  -p, --profile=<nome>            Perfil de configuração
-      --api-url=<url>             Sobrescreve a URL da API para esta execução
-      --body=<json>               Corpo JSON completo
-      --body-file=<arquivo>       Arquivo contendo o corpo JSON
+  -p, --profile=<name>            Configuration profile
+      --api-url=<url>             Override the API URL for this run
+      --body=<json>               Complete JSON body
+      --body-file=<file>          File containing the JSON body
       --description=<valor>       Campo description
       --duration-minutes=<valor>  Campo duration_minutes
       --location=<valor>          Campo location
       --meeting-type=<valor>      Campo meeting_type
-      --output=<arquivo>          Grava a resposta bruta em um arquivo
+      --output=<file>             Write the raw response to a file
       --round-id=<valor>          Campo round_id
       --scheduled-at=<valor>      Campo scheduled_at
-      --set=<chave=valor>...      Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>           [default: 30] Timeout da API em segundos
+      --set=<key=value>...        Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>           [default: 30] API timeout in seconds
       --title=<valor>             Campo title
       --virtual-link=<valor>      Campo virtual_link
 
@@ -1831,21 +1810,21 @@ Cancelar encontro
 
 ```
 USAGE
-  $ bookclubinho meetings delete [MEETING_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body
-    <json> | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [-y]
+  $ bookclubinho meetings delete [MEETING_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body
+    <json> | --body-file <file>] [--output <file>] [--set <key=value>...] [-y]
 
 ARGUMENTS
-  [MEETING_ID]  Identificador meeting_id
+  [MEETING_ID]  meeting_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-  -y, --yes                   Confirma a ação destrutiva sem perguntar
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+  -y, --yes                 Confirm the destructive action without asking
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -1865,20 +1844,20 @@ Detalhe do encontro
 
 ```
 USAGE
-  $ bookclubinho meetings get [MEETING_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body
-    <json> | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho meetings get [MEETING_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body
+    <json> | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [MEETING_ID]  Identificador meeting_id
+  [MEETING_ID]  meeting_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -1898,20 +1877,20 @@ URL Google Calendar
 
 ```
 USAGE
-  $ bookclubinho meetings google-calendar [MEETING_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body
-    <json> | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho meetings google-calendar [MEETING_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body
+    <json> | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [MEETING_ID]  Identificador meeting_id
+  [MEETING_ID]  meeting_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -1931,20 +1910,20 @@ Verificar se há encontro próximo (48h)
 
 ```
 USAGE
-  $ bookclubinho meetings has-upcoming [GROUP_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho meetings has-upcoming [GROUP_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [GROUP_ID]  Identificador group_id
+  [GROUP_ID]  group_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -1964,24 +1943,24 @@ Listar encontros do grupo
 
 ```
 USAGE
-  $ bookclubinho meetings list [GROUP_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--filter <valor>] [--cursor <valor>]
-    [--limit <valor>]
+  $ bookclubinho meetings list [GROUP_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...] [--filter <valor>] [--cursor <valor>] [--limit
+    <valor>]
 
 ARGUMENTS
-  [GROUP_ID]  Identificador group_id
+  [GROUP_ID]  group_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --cursor=<valor>        Parâmetro cursor
-      --filter=<valor>        Parâmetro filter
-      --limit=<valor>         Parâmetro limit
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --cursor=<valor>      Parâmetro cursor
+      --filter=<valor>      Parâmetro filter
+      --limit=<valor>       Parâmetro limit
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -2001,21 +1980,21 @@ Atualizar RSVP
 
 ```
 USAGE
-  $ bookclubinho meetings rsvp [MEETING_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body
-    <json> | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--status <valor>]
+  $ bookclubinho meetings rsvp [MEETING_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body
+    <json> | --body-file <file>] [--output <file>] [--set <key=value>...] [--status <valor>]
 
 ARGUMENTS
-  [MEETING_ID]  Identificador meeting_id
+  [MEETING_ID]  meeting_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --status=<valor>        Campo status
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --status=<valor>      Campo status
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -2035,18 +2014,18 @@ Próximos encontros cross-grupo
 
 ```
 USAGE
-  $ bookclubinho meetings upcoming [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json> |
-    --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--limit <valor>]
+  $ bookclubinho meetings upcoming [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json> |
+    --body-file <file>] [--output <file>] [--set <key=value>...] [--limit <valor>]
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --limit=<valor>         Parâmetro limit
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --limit=<valor>       Parâmetro limit
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -2066,28 +2045,28 @@ Atualizar encontro
 
 ```
 USAGE
-  $ bookclubinho meetings update [MEETING_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body
-    <json> | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--title <valor>] [--description
-    <valor>] [--location <valor>] [--meeting-type <valor>] [--virtual-link <valor>] [--scheduled-at <valor>]
-    [--duration-minutes <valor>] [--round-id <valor>]
+  $ bookclubinho meetings update [MEETING_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body
+    <json> | --body-file <file>] [--output <file>] [--set <key=value>...] [--title <valor>] [--description <valor>]
+    [--location <valor>] [--meeting-type <valor>] [--virtual-link <valor>] [--scheduled-at <valor>] [--duration-minutes
+    <valor>] [--round-id <valor>]
 
 ARGUMENTS
-  [MEETING_ID]  Identificador meeting_id
+  [MEETING_ID]  meeting_id identifier
 
 FLAGS
-  -p, --profile=<nome>            Perfil de configuração
-      --api-url=<url>             Sobrescreve a URL da API para esta execução
-      --body=<json>               Corpo JSON completo
-      --body-file=<arquivo>       Arquivo contendo o corpo JSON
+  -p, --profile=<name>            Configuration profile
+      --api-url=<url>             Override the API URL for this run
+      --body=<json>               Complete JSON body
+      --body-file=<file>          File containing the JSON body
       --description=<valor>       Campo description
       --duration-minutes=<valor>  Campo duration_minutes
       --location=<valor>          Campo location
       --meeting-type=<valor>      Campo meeting_type
-      --output=<arquivo>          Grava a resposta bruta em um arquivo
+      --output=<file>             Write the raw response to a file
       --round-id=<valor>          Campo round_id
       --scheduled-at=<valor>      Campo scheduled_at
-      --set=<chave=valor>...      Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>           [default: 30] Timeout da API em segundos
+      --set=<key=value>...        Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>           [default: 30] API timeout in seconds
       --title=<valor>             Campo title
       --virtual-link=<valor>      Campo virtual_link
 
@@ -2109,17 +2088,17 @@ Concluir onboarding
 
 ```
 USAGE
-  $ bookclubinho onboarding complete [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json> |
-    --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho onboarding complete [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json> |
+    --body-file <file>] [--output <file>] [--set <key=value>...]
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -2139,18 +2118,18 @@ Definir gêneros preferidos
 
 ```
 USAGE
-  $ bookclubinho onboarding preferences [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json> |
-    --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--preferred-genres <valor>......]
+  $ bookclubinho onboarding preferences [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json> |
+    --body-file <file>] [--output <file>] [--set <key=value>...] [--preferred-genres <valor>......]
 
 FLAGS
-  -p, --profile=<nome>                  Perfil de configuração
-      --api-url=<url>                   Sobrescreve a URL da API para esta execução
-      --body=<json>                     Corpo JSON completo
-      --body-file=<arquivo>             Arquivo contendo o corpo JSON
-      --output=<arquivo>                Grava a resposta bruta em um arquivo
+  -p, --profile=<name>                  Configuration profile
+      --api-url=<url>                   Override the API URL for this run
+      --body=<json>                     Complete JSON body
+      --body-file=<file>                File containing the JSON body
+      --output=<file>                   Write the raw response to a file
       --preferred-genres=<valor>......  Campo preferred_genres
-      --set=<chave=valor>...            Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>                 [default: 30] Timeout da API em segundos
+      --set=<key=value>...              Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>                 [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -2170,21 +2149,21 @@ Atualizar perfil no onboarding
 
 ```
 USAGE
-  $ bookclubinho onboarding profile [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json> |
-    --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--username <valor>] [--display-name <valor>]
+  $ bookclubinho onboarding profile [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json> |
+    --body-file <file>] [--output <file>] [--set <key=value>...] [--username <valor>] [--display-name <valor>]
     [--status-text <valor>] [--avatar <valor>]
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
+  -p, --profile=<name>        Configuration profile
+      --api-url=<url>         Override the API URL for this run
       --avatar=<valor>        Campo avatar
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
+      --body=<json>           Complete JSON body
+      --body-file=<file>      File containing the JSON body
       --display-name=<valor>  Campo display_name
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
+      --output=<file>         Write the raw response to a file
+      --set=<key=value>...    Set an extra body field (key=value, dot notation accepted)
       --status-text=<valor>   Campo status_text
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+      --timeout=<value>       [default: 30] API timeout in seconds
       --username=<valor>      Campo username
 
 GLOBAL FLAGS
@@ -2205,24 +2184,24 @@ Adicionar quote
 
 ```
 USAGE
-  $ bookclubinho quotes create [GROUP_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--quote-text <valor>] [--page-reference
-    <valor>] [--round-id <valor>]
+  $ bookclubinho quotes create [GROUP_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...] [--quote-text <valor>] [--page-reference <valor>]
+    [--round-id <valor>]
 
 ARGUMENTS
-  [GROUP_ID]  Identificador group_id
+  [GROUP_ID]  group_id identifier
 
 FLAGS
-  -p, --profile=<nome>          Perfil de configuração
-      --api-url=<url>           Sobrescreve a URL da API para esta execução
-      --body=<json>             Corpo JSON completo
-      --body-file=<arquivo>     Arquivo contendo o corpo JSON
-      --output=<arquivo>        Grava a resposta bruta em um arquivo
+  -p, --profile=<name>          Configuration profile
+      --api-url=<url>           Override the API URL for this run
+      --body=<json>             Complete JSON body
+      --body-file=<file>        File containing the JSON body
+      --output=<file>           Write the raw response to a file
       --page-reference=<valor>  Campo page_reference
       --quote-text=<valor>      Campo quote_text
       --round-id=<valor>        Campo round_id
-      --set=<chave=valor>...    Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>         [default: 30] Timeout da API em segundos
+      --set=<key=value>...      Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>         [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -2242,21 +2221,21 @@ Remover quote
 
 ```
 USAGE
-  $ bookclubinho quotes delete [QUOTE_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [-y]
+  $ bookclubinho quotes delete [QUOTE_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...] [-y]
 
 ARGUMENTS
-  [QUOTE_ID]  Identificador quote_id
+  [QUOTE_ID]  quote_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-  -y, --yes                   Confirma a ação destrutiva sem perguntar
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+  -y, --yes                 Confirm the destructive action without asking
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -2276,25 +2255,25 @@ Listar quotes do grupo
 
 ```
 USAGE
-  $ bookclubinho quotes list [GROUP_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--sort <valor>] [--round-id <valor>]
-    [--cursor <valor>] [--limit <valor>]
+  $ bookclubinho quotes list [GROUP_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...] [--sort <valor>] [--round-id <valor>] [--cursor
+    <valor>] [--limit <valor>]
 
 ARGUMENTS
-  [GROUP_ID]  Identificador group_id
+  [GROUP_ID]  group_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --cursor=<valor>        Parâmetro cursor
-      --limit=<valor>         Parâmetro limit
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --round-id=<valor>      Parâmetro round_id
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --sort=<valor>          Parâmetro sort
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --cursor=<valor>      Parâmetro cursor
+      --limit=<valor>       Parâmetro limit
+      --output=<file>       Write the raw response to a file
+      --round-id=<valor>    Parâmetro round_id
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --sort=<valor>        Parâmetro sort
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -2314,20 +2293,20 @@ Votar/desvotar quote
 
 ```
 USAGE
-  $ bookclubinho quotes vote [QUOTE_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho quotes vote [QUOTE_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [QUOTE_ID]  Identificador quote_id
+  [QUOTE_ID]  quote_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -2347,21 +2326,21 @@ Listar minhas sessões de leitura
 
 ```
 USAGE
-  $ bookclubinho reading list [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json> |
-    --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--round-id <valor>] [--cursor <valor>]
-    [--limit <valor>]
+  $ bookclubinho reading list [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json> |
+    --body-file <file>] [--output <file>] [--set <key=value>...] [--round-id <valor>] [--cursor <valor>] [--limit
+    <valor>]
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --cursor=<valor>        Cursor ISO8601 para paginação
-      --limit=<valor>         Parâmetro limit
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --round-id=<valor>      Filtrar por rodada
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --cursor=<valor>      Cursor ISO8601 para paginação
+      --limit=<valor>       Parâmetro limit
+      --output=<file>       Write the raw response to a file
+      --round-id=<valor>    Filtrar por rodada
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -2381,18 +2360,18 @@ Iniciar sessão de leitura
 
 ```
 USAGE
-  $ bookclubinho reading start [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json> |
-    --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--round-id <valor>]
+  $ bookclubinho reading start [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json> |
+    --body-file <file>] [--output <file>] [--set <key=value>...] [--round-id <valor>]
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --round-id=<valor>      Campo round_id
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --round-id=<valor>    Campo round_id
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -2412,21 +2391,21 @@ Encerrar sessão de leitura
 
 ```
 USAGE
-  $ bookclubinho reading stop [SESSION_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body
-    <json> | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--duration-override-minutes <valor>]
+  $ bookclubinho reading stop [SESSION_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body
+    <json> | --body-file <file>] [--output <file>] [--set <key=value>...] [--duration-override-minutes <valor>]
 
 ARGUMENTS
-  [SESSION_ID]  Identificador session_id
+  [SESSION_ID]  session_id identifier
 
 FLAGS
-  -p, --profile=<nome>                     Perfil de configuração
-      --api-url=<url>                      Sobrescreve a URL da API para esta execução
-      --body=<json>                        Corpo JSON completo
-      --body-file=<arquivo>                Arquivo contendo o corpo JSON
+  -p, --profile=<name>                     Configuration profile
+      --api-url=<url>                      Override the API URL for this run
+      --body=<json>                        Complete JSON body
+      --body-file=<file>                   File containing the JSON body
       --duration-override-minutes=<valor>  Campo duration_override_minutes
-      --output=<arquivo>                   Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...               Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>                    [default: 30] Timeout da API em segundos
+      --output=<file>                      Write the raw response to a file
+      --set=<key=value>...                 Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>                    [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -2446,20 +2425,20 @@ Listar reviews da rodada
 
 ```
 USAGE
-  $ bookclubinho reviews list [ROUND_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho reviews list [ROUND_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [ROUND_ID]  Identificador round_id
+  [ROUND_ID]  round_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -2479,20 +2458,20 @@ Minha review
 
 ```
 USAGE
-  $ bookclubinho reviews mine [ROUND_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho reviews mine [ROUND_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [ROUND_ID]  Identificador round_id
+  [ROUND_ID]  round_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -2512,20 +2491,20 @@ Estatísticas das reviews
 
 ```
 USAGE
-  $ bookclubinho reviews stats [ROUND_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho reviews stats [ROUND_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [ROUND_ID]  Identificador round_id
+  [ROUND_ID]  round_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -2545,30 +2524,30 @@ Enviar review
 
 ```
 USAGE
-  $ bookclubinho reviews submit [ROUND_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--star-rating <valor>] [--cried]
-    [--loved-it] [--felt-aroused] [--found-heavy] [--wants-more-from-author] [--sincere-review <valor>]
-    [--funny-oneliner <valor>] [--extra-thoughts <valor>]
+  $ bookclubinho reviews submit [ROUND_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...] [--star-rating <valor>] [--cried] [--loved-it]
+    [--felt-aroused] [--found-heavy] [--wants-more-from-author] [--sincere-review <valor>] [--funny-oneliner <valor>]
+    [--extra-thoughts <valor>]
 
 ARGUMENTS
-  [ROUND_ID]  Identificador round_id
+  [ROUND_ID]  round_id identifier
 
 FLAGS
-  -p, --profile=<nome>               Perfil de configuração
-      --api-url=<url>                Sobrescreve a URL da API para esta execução
-      --body=<json>                  Corpo JSON completo
-      --body-file=<arquivo>          Arquivo contendo o corpo JSON
+  -p, --profile=<name>               Configuration profile
+      --api-url=<url>                Override the API URL for this run
+      --body=<json>                  Complete JSON body
+      --body-file=<file>             File containing the JSON body
       --[no-]cried                   Campo cried
       --extra-thoughts=<valor>       Campo extra_thoughts
       --[no-]felt-aroused            Campo felt_aroused
       --[no-]found-heavy             Campo found_heavy
       --funny-oneliner=<valor>       Campo funny_oneliner
       --[no-]loved-it                Campo loved_it
-      --output=<arquivo>             Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...         Define campo extra do corpo (chave=valor, aceita notação com ponto)
+      --output=<file>                Write the raw response to a file
+      --set=<key=value>...           Set an extra body field (key=value, dot notation accepted)
       --sincere-review=<valor>       Campo sincere_review
       --star-rating=<valor>          Campo star_rating
-      --timeout=<value>              [default: 30] Timeout da API em segundos
+      --timeout=<value>              [default: 30] API timeout in seconds
       --[no-]wants-more-from-author  Campo wants_more_from_author
 
 GLOBAL FLAGS
@@ -2589,30 +2568,30 @@ Editar minha review
 
 ```
 USAGE
-  $ bookclubinho reviews update [ROUND_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--star-rating <valor>] [--cried]
-    [--loved-it] [--felt-aroused] [--found-heavy] [--wants-more-from-author] [--sincere-review <valor>]
-    [--funny-oneliner <valor>] [--extra-thoughts <valor>]
+  $ bookclubinho reviews update [ROUND_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...] [--star-rating <valor>] [--cried] [--loved-it]
+    [--felt-aroused] [--found-heavy] [--wants-more-from-author] [--sincere-review <valor>] [--funny-oneliner <valor>]
+    [--extra-thoughts <valor>]
 
 ARGUMENTS
-  [ROUND_ID]  Identificador round_id
+  [ROUND_ID]  round_id identifier
 
 FLAGS
-  -p, --profile=<nome>               Perfil de configuração
-      --api-url=<url>                Sobrescreve a URL da API para esta execução
-      --body=<json>                  Corpo JSON completo
-      --body-file=<arquivo>          Arquivo contendo o corpo JSON
+  -p, --profile=<name>               Configuration profile
+      --api-url=<url>                Override the API URL for this run
+      --body=<json>                  Complete JSON body
+      --body-file=<file>             File containing the JSON body
       --[no-]cried                   Campo cried
       --extra-thoughts=<valor>       Campo extra_thoughts
       --[no-]felt-aroused            Campo felt_aroused
       --[no-]found-heavy             Campo found_heavy
       --funny-oneliner=<valor>       Campo funny_oneliner
       --[no-]loved-it                Campo loved_it
-      --output=<arquivo>             Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...         Define campo extra do corpo (chave=valor, aceita notação com ponto)
+      --output=<file>                Write the raw response to a file
+      --set=<key=value>...           Set an extra body field (key=value, dot notation accepted)
       --sincere-review=<valor>       Campo sincere_review
       --star-rating=<valor>          Campo star_rating
-      --timeout=<value>              [default: 30] Timeout da API em segundos
+      --timeout=<value>              [default: 30] API timeout in seconds
       --[no-]wants-more-from-author  Campo wants_more_from_author
 
 GLOBAL FLAGS
@@ -2633,21 +2612,21 @@ Criar nova rodada
 
 ```
 USAGE
-  $ bookclubinho rounds create [GROUP_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--deadline <valor>]
+  $ bookclubinho rounds create [GROUP_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...] [--deadline <valor>]
 
 ARGUMENTS
-  [GROUP_ID]  Identificador group_id
+  [GROUP_ID]  group_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --deadline=<valor>      Campo deadline
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --deadline=<valor>    Campo deadline
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -2667,20 +2646,20 @@ Buscar rodada ativa
 
 ```
 USAGE
-  $ bookclubinho rounds current [GROUP_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho rounds current [GROUP_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [GROUP_ID]  Identificador group_id
+  [GROUP_ID]  group_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -2700,21 +2679,21 @@ Deletar rodada
 
 ```
 USAGE
-  $ bookclubinho rounds delete [ROUND_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [-y]
+  $ bookclubinho rounds delete [ROUND_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...] [-y]
 
 ARGUMENTS
-  [ROUND_ID]  Identificador round_id
+  [ROUND_ID]  round_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-  -y, --yes                   Confirma a ação destrutiva sem perguntar
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+  -y, --yes                 Confirm the destructive action without asking
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -2734,21 +2713,21 @@ Finalizar votação
 
 ```
 USAGE
-  $ bookclubinho rounds finalize [ROUND_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--deadline <valor>]
+  $ bookclubinho rounds finalize [ROUND_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...] [--deadline <valor>]
 
 ARGUMENTS
-  [ROUND_ID]  Identificador round_id
+  [ROUND_ID]  round_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --deadline=<valor>      Campo deadline
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --deadline=<valor>    Campo deadline
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -2768,21 +2747,21 @@ Encerrar rodada
 
 ```
 USAGE
-  $ bookclubinho rounds finish [ROUND_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [-y]
+  $ bookclubinho rounds finish [ROUND_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...] [-y]
 
 ARGUMENTS
-  [ROUND_ID]  Identificador round_id
+  [ROUND_ID]  round_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-  -y, --yes                   Confirma a ação destrutiva sem perguntar
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+  -y, --yes                 Confirm the destructive action without asking
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -2802,22 +2781,22 @@ Listar rodadas do grupo
 
 ```
 USAGE
-  $ bookclubinho rounds list [GROUP_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--cursor <valor>] [--limit <valor>]
+  $ bookclubinho rounds list [GROUP_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...] [--cursor <valor>] [--limit <valor>]
 
 ARGUMENTS
-  [GROUP_ID]  Identificador group_id
+  [GROUP_ID]  group_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --cursor=<valor>        round_number cursor
-      --limit=<valor>         Parâmetro limit
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --cursor=<valor>      round_number cursor
+      --limit=<valor>       Parâmetro limit
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -2837,25 +2816,25 @@ Registrar progresso de leitura
 
 ```
 USAGE
-  $ bookclubinho rounds log-progress [ROUND_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--current-page <valor>] [--percentage
-    <valor>] [--progress-type <valor>] [--total-pages <valor>] [--note <valor>]
+  $ bookclubinho rounds log-progress [ROUND_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...] [--current-page <valor>] [--percentage <valor>]
+    [--progress-type <valor>] [--total-pages <valor>] [--note <valor>]
 
 ARGUMENTS
-  [ROUND_ID]  Identificador round_id
+  [ROUND_ID]  round_id identifier
 
 FLAGS
-  -p, --profile=<nome>         Perfil de configuração
-      --api-url=<url>          Sobrescreve a URL da API para esta execução
-      --body=<json>            Corpo JSON completo
-      --body-file=<arquivo>    Arquivo contendo o corpo JSON
+  -p, --profile=<name>         Configuration profile
+      --api-url=<url>          Override the API URL for this run
+      --body=<json>            Complete JSON body
+      --body-file=<file>       File containing the JSON body
       --current-page=<valor>   Campo current_page
       --note=<valor>           Campo note
-      --output=<arquivo>       Grava a resposta bruta em um arquivo
+      --output=<file>          Write the raw response to a file
       --percentage=<valor>     Campo percentage
       --progress-type=<valor>  Campo progress_type
-      --set=<chave=valor>...   Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>        [default: 30] Timeout da API em segundos
+      --set=<key=value>...     Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>        [default: 30] API timeout in seconds
       --total-pages=<valor>    Campo total_pages
 
 GLOBAL FLAGS
@@ -2876,20 +2855,20 @@ Meu progresso de leitura
 
 ```
 USAGE
-  $ bookclubinho rounds my-progress [ROUND_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho rounds my-progress [ROUND_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [ROUND_ID]  Identificador round_id
+  [ROUND_ID]  round_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -2909,29 +2888,29 @@ Indicar livro
 
 ```
 USAGE
-  $ bookclubinho rounds nominate [ROUND_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--book-id <valor>] [--book-title <valor>]
+  $ bookclubinho rounds nominate [ROUND_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...] [--book-id <valor>] [--book-title <valor>]
     [--book-author <valor>] [--book-cover-url <valor>] [--book-hardcover-slug <valor>] [--book-page-count <valor>]
     [--pitch <valor>]
 
 ARGUMENTS
-  [ROUND_ID]  Identificador round_id
+  [ROUND_ID]  round_id identifier
 
 FLAGS
-  -p, --profile=<nome>               Perfil de configuração
-      --api-url=<url>                Sobrescreve a URL da API para esta execução
-      --body=<json>                  Corpo JSON completo
-      --body-file=<arquivo>          Arquivo contendo o corpo JSON
+  -p, --profile=<name>               Configuration profile
+      --api-url=<url>                Override the API URL for this run
+      --body=<json>                  Complete JSON body
+      --body-file=<file>             File containing the JSON body
       --book-author=<valor>          Campo book_author
       --book-cover-url=<valor>       Campo book_cover_url
       --book-hardcover-slug=<valor>  Campo book_hardcover_slug
       --book-id=<valor>              Campo book_id
       --book-page-count=<valor>      Campo book_page_count
       --book-title=<valor>           Campo book_title
-      --output=<arquivo>             Grava a resposta bruta em um arquivo
+      --output=<file>                Write the raw response to a file
       --pitch=<valor>                Campo pitch
-      --set=<chave=valor>...         Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>              [default: 30] Timeout da API em segundos
+      --set=<key=value>...           Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>              [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -2951,20 +2930,20 @@ Progresso de leitura do grupo
 
 ```
 USAGE
-  $ bookclubinho rounds progress [ROUND_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho rounds progress [ROUND_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [ROUND_ID]  Identificador round_id
+  [ROUND_ID]  round_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -2984,22 +2963,22 @@ Remover indicação
 
 ```
 USAGE
-  $ bookclubinho rounds remove-nomination [ROUND_ID] [NOMINATION_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout
-    <value>] [--body <json> | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [-y]
+  $ bookclubinho rounds remove-nomination [ROUND_ID] [NOMINATION_ID] [--json] [--api-url <url>] [-p <name>] [--timeout
+    <value>] [--body <json> | --body-file <file>] [--output <file>] [--set <key=value>...] [-y]
 
 ARGUMENTS
-  [ROUND_ID]       Identificador round_id
-  [NOMINATION_ID]  Identificador nomination_id
+  [ROUND_ID]       round_id identifier
+  [NOMINATION_ID]  nomination_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-  -y, --yes                   Confirma a ação destrutiva sem perguntar
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+  -y, --yes                 Confirm the destructive action without asking
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -3019,20 +2998,20 @@ Iniciar fase de reviews
 
 ```
 USAGE
-  $ bookclubinho rounds start-review [ROUND_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho rounds start-review [ROUND_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [ROUND_ID]  Identificador round_id
+  [ROUND_ID]  round_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -3052,20 +3031,20 @@ Iniciar votação
 
 ```
 USAGE
-  $ bookclubinho rounds start-voting [ROUND_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho rounds start-voting [ROUND_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [ROUND_ID]  Identificador round_id
+  [ROUND_ID]  round_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -3085,21 +3064,21 @@ Atualizar rodada
 
 ```
 USAGE
-  $ bookclubinho rounds update [ROUND_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--deadline <valor>]
+  $ bookclubinho rounds update [ROUND_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...] [--deadline <valor>]
 
 ARGUMENTS
-  [ROUND_ID]  Identificador round_id
+  [ROUND_ID]  round_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --deadline=<valor>      Campo deadline
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --deadline=<valor>    Campo deadline
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -3119,21 +3098,21 @@ Votar em indicação
 
 ```
 USAGE
-  $ bookclubinho rounds vote [ROUND_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--nomination-id <valor>]
+  $ bookclubinho rounds vote [ROUND_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...] [--nomination-id <valor>]
 
 ARGUMENTS
-  [ROUND_ID]  Identificador round_id
+  [ROUND_ID]  round_id identifier
 
 FLAGS
-  -p, --profile=<nome>         Perfil de configuração
-      --api-url=<url>          Sobrescreve a URL da API para esta execução
-      --body=<json>            Corpo JSON completo
-      --body-file=<arquivo>    Arquivo contendo o corpo JSON
+  -p, --profile=<name>         Configuration profile
+      --api-url=<url>          Override the API URL for this run
+      --body=<json>            Complete JSON body
+      --body-file=<file>       File containing the JSON body
       --nomination-id=<valor>  Campo nomination_id
-      --output=<arquivo>       Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...   Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>        [default: 30] Timeout da API em segundos
+      --output=<file>          Write the raw response to a file
+      --set=<key=value>...     Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>        [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -3153,20 +3132,20 @@ Estante do grupo
 
 ```
 USAGE
-  $ bookclubinho shelf group [GROUP_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho shelf group [GROUP_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [GROUP_ID]  Identificador group_id
+  [GROUP_ID]  group_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -3186,20 +3165,20 @@ Estante pública do grupo
 
 ```
 USAGE
-  $ bookclubinho shelf public [GROUP_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho shelf public [GROUP_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [GROUP_ID]  Identificador group_id
+  [GROUP_ID]  group_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -3219,20 +3198,20 @@ Stats do grupo
 
 ```
 USAGE
-  $ bookclubinho stats group [GROUP_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho stats group [GROUP_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [GROUP_ID]  Identificador group_id
+  [GROUP_ID]  group_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -3252,17 +3231,17 @@ Minhas stats
 
 ```
 USAGE
-  $ bookclubinho stats me [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json> |
-    --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho stats me [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json> |
+    --body-file <file>] [--output <file>] [--set <key=value>...]
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -3282,21 +3261,21 @@ Stats de uma rodada
 
 ```
 USAGE
-  $ bookclubinho stats round [GROUP_ID] [ROUND_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>]
-    [--body <json> | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho stats round [GROUP_ID] [ROUND_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>]
+    [--body <json> | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [GROUP_ID]  Identificador group_id
-  [ROUND_ID]  Identificador round_id
+  [GROUP_ID]  group_id identifier
+  [ROUND_ID]  round_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -3316,18 +3295,18 @@ Health check
 
 ```
 USAGE
-  $ bookclubinho system health [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json> |
-    --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--detailed]
+  $ bookclubinho system health [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json> |
+    --body-file <file>] [--output <file>] [--set <key=value>...] [--detailed]
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --[no-]detailed         Parâmetro detailed
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --[no-]detailed       Parâmetro detailed
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -3347,20 +3326,20 @@ Verificar disponibilidade de username
 
 ```
 USAGE
-  $ bookclubinho users check-username [USERNAME] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho users check-username [USERNAME] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [USERNAME]  Identificador username
+  [USERNAME]  username identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -3380,21 +3359,21 @@ Excluir conta permanentemente
 
 ```
 USAGE
-  $ bookclubinho users delete-account [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json> |
-    --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [-y] [--confirmation <valor>]
-    [--current-password <valor>]
+  $ bookclubinho users delete-account [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json> |
+    --body-file <file>] [--output <file>] [--set <key=value>...] [-y] [--confirmation <valor>] [--current-password
+    <valor>]
 
 FLAGS
-  -p, --profile=<nome>            Perfil de configuração
-  -y, --yes                       Confirma a ação destrutiva sem perguntar
-      --api-url=<url>             Sobrescreve a URL da API para esta execução
-      --body=<json>               Corpo JSON completo
-      --body-file=<arquivo>       Arquivo contendo o corpo JSON
+  -p, --profile=<name>            Configuration profile
+  -y, --yes                       Confirm the destructive action without asking
+      --api-url=<url>             Override the API URL for this run
+      --body=<json>               Complete JSON body
+      --body-file=<file>          File containing the JSON body
       --confirmation=<valor>      Campo confirmation
       --current-password=<valor>  Campo current_password
-      --output=<arquivo>          Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...      Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>           [default: 30] Timeout da API em segundos
+      --output=<file>             Write the raw response to a file
+      --set=<key=value>...        Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>           [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -3414,18 +3393,18 @@ Remove avatar
 
 ```
 USAGE
-  $ bookclubinho users delete-avatar [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json> |
-    --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [-y]
+  $ bookclubinho users delete-avatar [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json> |
+    --body-file <file>] [--output <file>] [--set <key=value>...] [-y]
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-  -y, --yes                   Confirma a ação destrutiva sem perguntar
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+  -y, --yes                 Confirm the destructive action without asking
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -3445,17 +3424,17 @@ Solicitar exportação de dados pessoais
 
 ```
 USAGE
-  $ bookclubinho users export-data [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json> |
-    --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho users export-data [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json> |
+    --body-file <file>] [--output <file>] [--set <key=value>...]
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -3475,17 +3454,17 @@ Dados do usuário autenticado
 
 ```
 USAGE
-  $ bookclubinho users me [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json> |
-    --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho users me [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json> |
+    --body-file <file>] [--output <file>] [--set <key=value>...]
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -3505,17 +3484,17 @@ Preferências de notificação do usuário autenticado
 
 ```
 USAGE
-  $ bookclubinho users notifications [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json> |
-    --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho users notifications [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json> |
+    --body-file <file>] [--output <file>] [--set <key=value>...]
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -3535,20 +3514,20 @@ Perfil público de um usuário
 
 ```
 USAGE
-  $ bookclubinho users profile [USER_ID] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho users profile [USER_ID] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [USER_ID]  Identificador user_id
+  [USER_ID]  user_id identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -3568,20 +3547,20 @@ Perfil público por username
 
 ```
 USAGE
-  $ bookclubinho users profile-by-username [USERNAME] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho users profile-by-username [USERNAME] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [USERNAME]  Identificador username
+  [USERNAME]  username identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -3601,20 +3580,20 @@ Grupos em comum com um usuário
 
 ```
 USAGE
-  $ bookclubinho users shared-groups [USERNAME] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json>
-    | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho users shared-groups [USERNAME] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json>
+    | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [USERNAME]  Identificador username
+  [USERNAME]  username identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -3634,21 +3613,21 @@ Atualiza perfil do usuário autenticado
 
 ```
 USAGE
-  $ bookclubinho users update [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json> |
-    --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--username <valor>] [--display-name <valor>]
+  $ bookclubinho users update [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json> |
+    --body-file <file>] [--output <file>] [--set <key=value>...] [--username <valor>] [--display-name <valor>]
     [--status-text <valor>] [--preferred-genres <valor>......] [--timezone <valor>]
 
 FLAGS
-  -p, --profile=<nome>                  Perfil de configuração
-      --api-url=<url>                   Sobrescreve a URL da API para esta execução
-      --body=<json>                     Corpo JSON completo
-      --body-file=<arquivo>             Arquivo contendo o corpo JSON
+  -p, --profile=<name>                  Configuration profile
+      --api-url=<url>                   Override the API URL for this run
+      --body=<json>                     Complete JSON body
+      --body-file=<file>                File containing the JSON body
       --display-name=<valor>            Campo display_name
-      --output=<arquivo>                Grava a resposta bruta em um arquivo
+      --output=<file>                   Write the raw response to a file
       --preferred-genres=<valor>......  Campo preferred_genres
-      --set=<chave=valor>...            Define campo extra do corpo (chave=valor, aceita notação com ponto)
+      --set=<key=value>...              Set an extra body field (key=value, dot notation accepted)
       --status-text=<valor>             Campo status_text
-      --timeout=<value>                 [default: 30] Timeout da API em segundos
+      --timeout=<value>                 [default: 30] API timeout in seconds
       --timezone=<valor>                Campo timezone
       --username=<valor>                Campo username
 
@@ -3670,22 +3649,22 @@ Atualiza preferências de notificação
 
 ```
 USAGE
-  $ bookclubinho users update-notifications [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json> |
-    --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--meetings] [--invites] [--approaching-end]
+  $ bookclubinho users update-notifications [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json> |
+    --body-file <file>] [--output <file>] [--set <key=value>...] [--meetings] [--invites] [--approaching-end]
     [--all-updates]
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
+  -p, --profile=<name>        Configuration profile
       --[no-]all-updates      Campo all_updates
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
+      --api-url=<url>         Override the API URL for this run
       --[no-]approaching-end  Campo approaching_end
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
+      --body=<json>           Complete JSON body
+      --body-file=<file>      File containing the JSON body
       --[no-]invites          Campo invites
       --[no-]meetings         Campo meetings
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+      --output=<file>         Write the raw response to a file
+      --set=<key=value>...    Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>       [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -3705,18 +3684,18 @@ Upload de avatar
 
 ```
 USAGE
-  $ bookclubinho users upload-avatar [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body <json> |
-    --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...] [--avatar <valor>]
+  $ bookclubinho users upload-avatar [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body <json> |
+    --body-file <file>] [--output <file>] [--set <key=value>...] [--avatar <valor>]
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --avatar=<valor>        Campo avatar
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --avatar=<valor>      Campo avatar
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -3736,21 +3715,21 @@ Gerar Wrapped
 
 ```
 USAGE
-  $ bookclubinho wrapped generate [GROUP_ID] [YEAR] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body
-    <json> | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho wrapped generate [GROUP_ID] [YEAR] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body
+    <json> | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [GROUP_ID]  Identificador group_id
-  [YEAR]      Identificador year
+  [GROUP_ID]  group_id identifier
+  [YEAR]      year identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.
@@ -3770,21 +3749,21 @@ Buscar Wrapped
 
 ```
 USAGE
-  $ bookclubinho wrapped get [GROUP_ID] [YEAR] [--json] [--api-url <url>] [-p <nome>] [--timeout <value>] [--body
-    <json> | --body-file <arquivo>] [--output <arquivo>] [--set <chave=valor>...]
+  $ bookclubinho wrapped get [GROUP_ID] [YEAR] [--json] [--api-url <url>] [-p <name>] [--timeout <value>] [--body
+    <json> | --body-file <file>] [--output <file>] [--set <key=value>...]
 
 ARGUMENTS
-  [GROUP_ID]  Identificador group_id
-  [YEAR]      Identificador year
+  [GROUP_ID]  group_id identifier
+  [YEAR]      year identifier
 
 FLAGS
-  -p, --profile=<nome>        Perfil de configuração
-      --api-url=<url>         Sobrescreve a URL da API para esta execução
-      --body=<json>           Corpo JSON completo
-      --body-file=<arquivo>   Arquivo contendo o corpo JSON
-      --output=<arquivo>      Grava a resposta bruta em um arquivo
-      --set=<chave=valor>...  Define campo extra do corpo (chave=valor, aceita notação com ponto)
-      --timeout=<value>       [default: 30] Timeout da API em segundos
+  -p, --profile=<name>      Configuration profile
+      --api-url=<url>       Override the API URL for this run
+      --body=<json>         Complete JSON body
+      --body-file=<file>    File containing the JSON body
+      --output=<file>       Write the raw response to a file
+      --set=<key=value>...  Set an extra body field (key=value, dot notation accepted)
+      --timeout=<value>     [default: 30] API timeout in seconds
 
 GLOBAL FLAGS
   --json  Format output as json.

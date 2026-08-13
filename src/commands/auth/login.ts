@@ -6,7 +6,7 @@ import {loadConfig, normalizeApiUrl, saveConfig} from '../../lib/config.js'
 import {askSecret} from '../../lib/prompts.js'
 
 export default class AuthLogin extends BaseCommand {
-  static description = 'Autentica um perfil usando Personal Access Token'
+  static description = 'Authenticate a profile using a Personal Access Token'
   static examples = [
     '<%= config.bin %> <%= command.id %>',
     '<%= config.bin %> <%= command.id %> --profile local --api-url http://localhost:8000',

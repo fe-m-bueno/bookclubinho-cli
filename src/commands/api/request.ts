@@ -22,21 +22,21 @@ export default class ApiRequest extends BaseCommand {
     method: Args.string({description: 'Método HTTP', options: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'], required: true}),
     path: Args.string({description: 'Rota absoluta, por exemplo /api/v1/users/me', required: true}),
   }
-  static description = 'Faz uma requisição de baixo nível, inclusive para endpoints novos'
+  static description = 'Make a low-level request, including to new endpoints'
   static examples = [
     '<%= config.bin %> <%= command.id %> GET /api/v1/users/me',
     '<%= config.bin %> <%= command.id %> POST /api/v1/groups/join --body \'{"code":"ABC123"}\'',
   ]
   static flags = {
-    anonymous: Flags.boolean({description: 'Não exige nem envia PAT'}),
-    body: Flags.string({description: 'Corpo JSON', exclusive: ['body-file'], helpValue: '<json>'}),
-    'body-file': Flags.file({description: 'Arquivo com o corpo', exclusive: ['body'], exists: true, helpValue: '<arquivo>'}),
-    'content-type': Flags.string({default: 'application/json', description: 'Content-Type do corpo'}),
-    field: Flags.string({description: 'Campo de formulário chave=valor', multiple: true}),
-    file: Flags.string({description: 'Arquivo multipart campo=caminho', multiple: true}),
-    header: Flags.string({description: 'Header nome=valor', multiple: true}),
-    output: Flags.file({description: 'Grava resposta bruta em arquivo'}),
-    query: Flags.string({char: 'q', description: 'Query string chave=valor', multiple: true}),
+    anonymous: Flags.boolean({description: 'Neither require nor send a PAT'}),
+    body: Flags.string({description: 'JSON body', exclusive: ['body-file'], helpValue: '<json>'}),
+    'body-file': Flags.file({description: 'File containing the body', exclusive: ['body'], exists: true, helpValue: '<file>'}),
+    'content-type': Flags.string({default: 'application/json', description: "The body's Content-Type"}),
+    field: Flags.string({description: 'Form field key=value', multiple: true}),
+    file: Flags.string({description: 'Multipart file field=path', multiple: true}),
+    header: Flags.string({description: 'Header name=value', multiple: true}),
+    output: Flags.file({description: 'Write the raw response to a file'}),
+    query: Flags.string({char: 'q', description: 'Query string key=value', multiple: true}),
   }
 
   async run(): Promise<unknown> {
