@@ -6,7 +6,7 @@ import {askSelect} from '../../lib/prompts.js'
 
 export default class ConfigUse extends BaseCommand {
   static args = {name: Args.string({description: 'Nome do perfil', required: false})}
-  static description = 'Seleciona o perfil padrão'
+  static description = 'Select the default profile'
 
   async run(): Promise<unknown> {
     const {args} = await this.parse(ConfigUse)

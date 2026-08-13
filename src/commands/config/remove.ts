@@ -6,7 +6,7 @@ import {askConfirm} from '../../lib/prompts.js'
 
 export default class ConfigRemove extends BaseCommand {
   static args = {name: Args.string({description: 'Nome do perfil', required: true})}
-  static description = 'Remove um perfil e seu PAT armazenado'
+  static description = 'Remove a profile and its stored PAT'
   static flags = {yes: Flags.boolean({char: 'y', description: 'Confirma sem perguntar'})}
 
   async run(): Promise<unknown> {

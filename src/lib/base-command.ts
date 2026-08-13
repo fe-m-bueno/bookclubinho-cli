@@ -5,9 +5,9 @@ import {resolveProfile} from './config.js'
 import {formatHuman} from './output.js'
 
 export const baseFlags = {
-  'api-url': Flags.string({description: 'Sobrescreve a URL da API para esta execução', helpValue: '<url>'}),
-  profile: Flags.string({char: 'p', description: 'Perfil de configuração', helpValue: '<nome>'}),
-  timeout: Flags.integer({default: 30, description: 'Timeout da API em segundos', min: 1}),
+  'api-url': Flags.string({description: 'Override the API URL for this run', helpValue: '<url>'}),
+  profile: Flags.string({char: 'p', description: 'Configuration profile', helpValue: '<name>'}),
+  timeout: Flags.integer({default: 30, description: 'API timeout in seconds', min: 1}),
 }
 
 export abstract class BaseCommand extends Command {

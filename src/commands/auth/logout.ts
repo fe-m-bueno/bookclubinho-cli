@@ -2,7 +2,7 @@ import {BaseCommand} from '../../lib/base-command.js'
 import {loadConfig, saveConfig} from '../../lib/config.js'
 
 export default class AuthLogout extends BaseCommand {
-  static description = 'Remove o PAT armazenado no perfil'
+  static description = "Remove the PAT stored in the profile"
 
   async run(): Promise<unknown> {
     const {flags} = await this.parse(AuthLogout)

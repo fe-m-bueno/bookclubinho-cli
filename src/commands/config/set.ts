@@ -5,7 +5,7 @@ import {loadConfig, normalizeApiUrl, saveConfig} from '../../lib/config.js'
 
 export default class ConfigSet extends BaseCommand {
   static args = {name: Args.string({description: 'Nome do perfil', required: true})}
-  static description = 'Cria ou atualiza um perfil'
+  static description = 'Create or update a profile'
   static flags = {
     'api-url': Flags.string({description: 'URL base da API', helpValue: '<url>', required: true}),
   }
